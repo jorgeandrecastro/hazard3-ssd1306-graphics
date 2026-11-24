@@ -1,13 +1,13 @@
 
 [package]
-name = "embassy-ssd1306-graphics"
+name = "hazard3-ssd1306-graphics"
 version = "0.2.4"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 license = "GPL-2.0-or-later"
 description = "no_std graphics primitives for SSD1306 OLED displays, adding lines, circles, ellipses, triangles, and Bézier curves without unsafe code or allocation"
-repository = "https://github.com/jorgeandrecastro/embassy-ssd1306-graphics"
-documentation = "https://docs.rs/embassy-ssd1306-graphics"
+repository = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics"
+documentation = "https://docs.rs/hazard3-ssd1306-graphics"
 readme = "README.md"
 keywords = ["embedded", "graphics", "ssd1306", "no-std", "oled"]
 categories = ["embedded", "no-std", "graphics"]
@@ -15,14 +15,15 @@ categories = ["embedded", "no-std", "graphics"]
 [features]
 default = ["time-upstream"]
 
-# Standard Embassy time backend
-time-upstream = ["embassy-ssd1306/time-upstream"]
+# Upstream time backend
+time-upstream = ["hazard3-ssd1306-driver/time-upstream"]
 
-# RISC-V backend
-time-riscv = ["embassy-ssd1306/time-riscv"]
+# Hazard3 time backend
+time-hazard3 = ["hazard3-ssd1306-driver/time-riscv"]
 
 [dependencies]
-embassy-ssd1306 = {
+hazard3-ssd1306-driver = {
+    package = "hazard3-ssd1306",
     version = "0.7",
     default-features = false
 }

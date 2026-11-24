@@ -1,13 +1,15 @@
 #![no_std]
 #![forbid(unsafe_code)]
-//! # embassy-ssd1306-graphics
+//! # Hazard3 SSD1306 Graphics
 //!
 //! `no_std` 2D graphics layer for SSD1306 OLED displays (128×64),
-//! built on top of `embassy-ssd1306`.
+//! built on top of `hazard3-ssd1306`.
+//! Part of [Hazard3](https://github.com/jorgeandrecastro/Hazard3), a Rust
+//! async framework for embedded systems.
 //!
 //! ## What this crate does
 //!
-//! The `embassy-ssd1306` driver already provides:
+//! The `hazard3-ssd1306` driver already provides:
 //! - `draw_pixel()`, `draw_hline()`, `draw_vline()`
 //! - `draw_rect()`, `draw_filled_rect()`
 //! - `draw_char()`, `draw_str()`, `draw_i16()`
@@ -45,7 +47,7 @@
 //!            └─────────────────────┘
 //!                    │ draw_pixel()
 //! ┌──────────────────▼───────────────────┐
-//! │       embassy-ssd1306 (driver)       │
+//! │       hazard3-ssd1306 (driver)       │
 //! │  framebuffer · I2C · flush()         │
 //! └──────────────────────────────────────┘
 //! ```

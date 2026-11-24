@@ -1,6 +1,6 @@
 //! Graphics context: [`Graphics`], the entry point for all primitives.
 
-use embassy_ssd1306::Ssd1306;
+use hazard3_ssd1306_driver::Ssd1306;
 use embedded_hal_async::i2c::I2c;
 
 /// Contexte graphique.

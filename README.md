@@ -1,19 +1,19 @@
-# embassy-ssd1306-graphics
+# Hazard3 SSD1306 Graphics
 
-[![Crates.io](https://img.shields.io/crates/v/embassy-ssd1306-graphics)](https://crates.io/crates/embassy-ssd1306-graphics)
-[![Docs.rs](https://docs.rs/embassy-ssd1306-graphics/badge.svg)](https://docs.rs/embassy-ssd1306-graphics)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
 [![no_std](https://img.shields.io/badge/no__std-✓-green)](https://docs.rust-embedded.org/book/)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)
 
 `no_std` graphics primitives for SSD1306 OLED displays,
-built on top of [`embassy-ssd1306`](https://crates.io/crates/embassy-ssd1306).
+built on top of [`hazard3-ssd1306`](https://crates.io/crates/hazard3-ssd1306).
+This crate is part of [Hazard3](https://github.com/jorgeandrecastro/Hazard3),
+a Rust async framework for embedded systems.
 
 ---
 
 ## What this crate does
 
-The `embassy-ssd1306` driver already provides:
+The `hazard3-ssd1306` driver already provides:
 
 | Already in the driver | Use |
 |---|---|
@@ -51,46 +51,49 @@ This crate **does not duplicate any of these**. It only adds primitives that the
 
 ## Installation
 
+The graphics crate is not yet published under its Hazard3 name. Use the Git
+repository and the published driver:
+
 ```toml
 [dependencies]
-embassy-ssd1306          = "0.7"
-embassy-ssd1306-graphics = "0.2"
+hazard3-ssd1306-driver = { package = "hazard3-ssd1306", version = "0.7.4" }
+hazard3-ssd1306-graphics = { git = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics" }
+embedded-hal-async = "1.0"
 ```
 
 ---
 
-## RISC-V support
+## Hazard3 support
 
-The crate can be used on RISC-V microcontrollers with Embassy. Its graphics
-algorithms are integer-only and do not depend on floating-point hardware.
+The crate can be used with Hazard3. Its graphics algorithms are integer-only
+and do not depend on floating-point hardware.
 
-Use the `time-riscv` feature to select the RISC-V Embassy time backend:
+To select the Hazard3 time backend:
+
+> **Note:** Version 0.7.4 of the driver references an unavailable time crate
+> name in this backend. A corrected driver release is needed before using it.
 
 ```toml
 [dependencies]
-embassy-ssd1306 = { version = "0.7", default-features = false }
-embassy-ssd1306-graphics = { version = "0.2", default-features = false, features = ["time-riscv"] }
+hazard3-ssd1306-driver = { package = "hazard3-ssd1306", version = "0.7.4", default-features = false }
+hazard3-ssd1306-graphics = { git = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics", default-features = false, features = ["time-hazard3"] }
+embedded-hal-async = "1.0"
 ```
 
-The time backends are alternatives: use `time-riscv` for RISC-V builds and
-`time-upstream` (enabled by default) for standard Embassy builds. Do not enable
-both time backends together.
+The time backends are alternatives: use `time-hazard3` for the Hazard3 backend
+or `time-upstream` (enabled by default) for the upstream backend. Do not enable
+both together.
 
 ---
 
 ## Quick start
 
 ```rust
-#![no_std]
-#![no_main]
+use hazard3_ssd1306_driver::Ssd1306;
+use hazard3_ssd1306_graphics::{Graphics, circle, ellipse, fill_triangle, line, bezier_quad};
+use embedded_hal_async::i2c::I2c;
 
-use embassy_ssd1306::Ssd1306;
-use embassy_ssd1306_graphics::{Graphics, circle, ellipse, fill_triangle, line, triangle, bezier_quad};
-
-#[embassy_executor::main]
-async fn main(_spawner: embassy_executor::Spawner) {
-    let i2c = /* initialize I2C for your MCU */;
-
+async fn draw<I: I2c>(i2c: I) {
     let mut oled = Ssd1306::new(i2c, 0x3C);
     oled.init().await.unwrap();
 
@@ -137,7 +140,7 @@ async fn main(_spawner: embassy_executor::Spawner) {
 └──────────┬──────────────┘
            │ draw_pixel(u8, u8)
 ┌──────────▼──────────────────────────────┐
-│       embassy-ssd1306 (driver)           │
+│       hazard3-ssd1306 (driver)           │
 │  framebuffer · I2C · flush()             │
 └─────────────────────────────────────────┘
 ```
@@ -313,8 +316,11 @@ oled.draw_filled_rect(11, 29, filled, 6, true);
 
 ## 📋 Changelog
 
+**Unreleased**: Renamed the crate for the Hazard3 async project, switched to the
+Hazard3 SSD1306 driver and renamed the alternative time feature to `time-hazard3`.
+
 **v0.2.0**: Split the crate into modules (`context`, `line`, `circle`, `triangle`,
-`ellipse`, `bezier`) and updated the `embassy-ssd1306` dependency to `0.7.0`.
+`ellipse`, `bezier`) and updated the SSD1306 driver dependency to `0.7.0`.
 
 **v0.1.0**: Initial release with `line`, `circle`, `fill_circle`, `triangle`,
 `fill_triangle`, `ellipse`, and `bezier_quad`.
