@@ -1,10 +1,10 @@
 
 [package]
 name = "hazard3-ssd1306-graphics"
-version = "0.2.4"
+version = "0.2.5"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
-license = "GPL-2.0-or-later"
+license = "MIT OR Apache-2.0"
 description = "no_std graphics primitives for SSD1306 OLED displays, adding lines, circles, ellipses, triangles, and Bézier curves without unsafe code or allocation"
 repository = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics"
 documentation = "https://docs.rs/hazard3-ssd1306-graphics"

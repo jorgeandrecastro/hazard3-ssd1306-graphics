@@ -1,8 +1,9 @@
 # Hazard3 SSD1306 Graphics
 
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
+
 [![no_std](https://img.shields.io/badge/no__std-✓-green)](https://docs.rust-embedded.org/book/)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
 
 `no_std` graphics primitives for SSD1306 OLED displays,
 built on top of [`hazard3-ssd1306`](https://crates.io/crates/hazard3-ssd1306).
@@ -56,8 +57,7 @@ repository and the published driver:
 
 ```toml
 [dependencies]
-hazard3-ssd1306-driver = { package = "hazard3-ssd1306", version = "0.7.4" }
-hazard3-ssd1306-graphics = { git = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics" }
+hazard3-ssd1306-graphics = "0.2"
 embedded-hal-async = "1.0"
 ```
 
@@ -70,13 +70,11 @@ and do not depend on floating-point hardware.
 
 To select the Hazard3 time backend:
 
-> **Note:** Version 0.7.4 of the driver references an unavailable time crate
-> name in this backend. A corrected driver release is needed before using it.
 
 ```toml
 [dependencies]
-hazard3-ssd1306-driver = { package = "hazard3-ssd1306", version = "0.7.4", default-features = false }
-hazard3-ssd1306-graphics = { git = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics", default-features = false, features = ["time-hazard3"] }
+
+hazard3-ssd1306-graphics = { varsion= "0.2", default-features = false, features = ["time-hazard3"] }
 embedded-hal-async = "1.0"
 ```
 
@@ -327,13 +325,16 @@ Hazard3 SSD1306 driver and renamed the alternative time feature to `time-hazard3
 
 ---
 
-## License
+## 🛡️ License
 
-Distributed under the **GNU GPL v2.0 or later** license.  
-See [LICENSE](LICENSE) for the full text.
+Licensed under either of:
 
----
+    MIT license (http://opensource.org/licenses/MIT)
 
-## Author
+    Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-**Jorge Andre Castro**
+at your option.
+
+## 🦅 About
+
+Developed by Jorge Andre Castro.
