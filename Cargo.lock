@@ -92,7 +92,7 @@ dependencies = [
 
 [[package]]
 name = "hazard3-ssd1306-graphics"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "embedded-hal-async",
  "hazard3-ssd1306",
