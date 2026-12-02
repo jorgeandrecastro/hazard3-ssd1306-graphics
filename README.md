@@ -1,14 +1,20 @@
-# Hazard3 SSD1306 Graphics
+# Hazard3 / Embassy SSD1306 Graphics
 
 
 [![no_std](https://img.shields.io/badge/no__std-✓-green)](https://docs.rust-embedded.org/book/)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
 
-`no_std` graphics primitives for SSD1306 OLED displays,
-built on top of [`hazard3-ssd1306`](https://crates.io/crates/hazard3-ssd1306).
-This crate is part of [Hazard3](https://github.com/jorgeandrecastro/Hazard3),
-a Rust async framework for embedded systems.
+`no_std` graphics primitives for SSD1306 OLED displays, built on top of
+[`hazard3-ssd1306`](https://crates.io/crates/hazard3-ssd1306).
+
+The crate supports:
+
+- [Hazard3 async](https://github.com/jorgeandrecastro/Hazard3) on RISC-V
+  (`riscv`, the default).
+- Embassy on ARM/Cortex-M (`arm`, with default features disabled).
+
+This is not limited to a Raspberry Pi Pico board or any one board.
 
 ---
 
@@ -57,30 +63,45 @@ repository and the published driver:
 
 ```toml
 [dependencies]
-hazard3-ssd1306-graphics = "0.2"
+hazard3-ssd1306-graphics = "0.3"
 embedded-hal-async = "1.0"
 ```
 
 ---
 
-## Hazard3 support
+## Backend selection
 
-The crate can be used with Hazard3. Its graphics algorithms are integer-only
-and do not depend on floating-point hardware.
+Choose exactly one backend family:
 
-To select the Hazard3 time backend:
+| Target family | Cargo feature | Dependencies |
+|---|---|---|
+| RISC-V | `riscv` (default) | `hazard3-time`, `hazard3-time-driver`, `hazard3-sync` |
+| ARM / Cortex-M | `arm` | `embassy-time`, `embassy-sync` |
 
+For Hazard3 async on RISC-V:
 
 ```toml
 [dependencies]
-
-hazard3-ssd1306-graphics = { varsion= "0.2", default-features = false, features = ["time-hazard3"] }
+hazard3-ssd1306-graphics = "0.3"
 embedded-hal-async = "1.0"
 ```
 
-The time backends are alternatives: use `time-hazard3` for the Hazard3 backend
-or `time-upstream` (enabled by default) for the upstream backend. Do not enable
-both together.
+For Embassy on ARM/Cortex-M:
+
+```toml
+[dependencies]
+hazard3-ssd1306-graphics = { version = "0.3", default-features = false, features = ["arm"] }
+embedded-hal-async = "1.0"
+```
+
+The `riscv` and `arm` features include their corresponding `time-riscv`,
+`sync-riscv` and `time-arm`, `sync-arm` features. Do not enable features from
+both families, including individual `time-*` or `sync-*` features. Cargo
+features are additive, so disable default features and verify that no other
+dependency enables `riscv` when building for ARM.
+
+A time driver for the selected framework and an I2C implementation of
+`embedded-hal-async` must be provided by the application.
 
 ---
 
@@ -314,8 +335,11 @@ oled.draw_filled_rect(11, 29, filled, 6, true);
 
 ## 📋 Changelog
 
-**Unreleased**: Renamed the crate for the Hazard3 async project, switched to the
-Hazard3 SSD1306 driver and renamed the alternative time feature to `time-hazard3`.
+**Unreleased / v0.3.0**: Added mutually exclusive `riscv` and `arm` backend
+families. The default `riscv` configuration uses Hazard3 async on RISC-V;
+ARM/Cortex-M users disable defaults and enable `arm` for Embassy. Updated the
+SSD1306 driver dependency and added compile-time checks against mixed backend
+features.
 
 **v0.2.0**: Split the crate into modules (`context`, `line`, `circle`, `triangle`,
 `ellipse`, `bezier`) and updated the SSD1306 driver dependency to `0.7.0`.

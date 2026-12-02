@@ -3,9 +3,16 @@
 //! # Hazard3 SSD1306 Graphics
 //!
 //! `no_std` 2D graphics layer for SSD1306 OLED displays (128×64),
-//! built on top of `hazard3-ssd1306`.
-//! Part of [Hazard3](https://github.com/jorgeandrecastro/Hazard3), a Rust
-//! async framework for embedded systems.
+//! built on top of `hazard3-ssd1306`. The crate supports two mutually exclusive
+//! async backends:
+//!
+//! - `riscv` (default): Hazard3 async for RISC-V.
+//! - `arm`: Embassy async for ARM/Cortex-M. Disable default features and enable
+//!   `arm` to select this backend.
+//!
+//! Do not enable features from both backend families. In particular, Cargo
+//! features are additive, so an application using ARM must also ensure that no
+//! dependency enables the default `riscv` feature.
 //!
 //! ## What this crate does
 //!
@@ -64,6 +71,7 @@
 //! ├── ellipse.rs     ellipse()            (generalized midpoint)
 //! └── bezier.rs      bezier_quad()         (De Casteljau)
 //! ```
+
 //!
 //! ## Borrowing pattern
 //!
@@ -83,6 +91,16 @@
 //!     oled.flush().await.unwrap();
 //! }
 //! ```
+
+// Reject mixed backend families and configurations without a time backend.
+#[cfg(all(
+    any(feature = "time-riscv", feature = "sync-riscv"),
+    any(feature = "time-arm", feature = "sync-arm")
+))]
+compile_error!("Hazard3 RISC-V and Embassy ARM features are mutually exclusive; disable default features when selecting ARM.");
+
+#[cfg(not(any(feature = "time-riscv", feature = "time-arm")))]
+compile_error!("Select a time backend: enable \"riscv\" or \"arm\" (or the corresponding \"time-*\" feature).");
 
 mod bezier;
 mod circle;

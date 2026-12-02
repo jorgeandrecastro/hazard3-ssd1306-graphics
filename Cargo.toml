@@ -1,11 +1,11 @@
 
 [package]
 name = "hazard3-ssd1306-graphics"
-version = "0.2.5"
+version = "0.3.0"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 license = "MIT OR Apache-2.0"
-description = "no_std graphics primitives for SSD1306 OLED displays, adding lines, circles, ellipses, triangles, and Bézier curves without unsafe code or allocation"
+description = "no_std graphics primitives for SSD1306 OLED displays for Hazard3 RISC-V or Embassy ARM async targets"
 repository = "https://github.com/jorgeandrecastro/hazard3-ssd1306-graphics"
 documentation = "https://docs.rs/hazard3-ssd1306-graphics"
 readme = "README.md"
@@ -13,22 +13,33 @@ keywords = ["embedded", "graphics", "ssd1306", "no-std", "oled"]
 categories = ["embedded", "no-std", "graphics"]
 
 [features]
-default = ["time-upstream"]
+default = ["riscv"]
 
-# Upstream time backend
-time-upstream = ["hazard3-ssd1306-driver/time-upstream"]
+# Hazard3 async for RISC-V
+riscv = ["hazard3-ssd1306-driver/riscv", "time-riscv", "sync-riscv"]
+time-riscv = ["hazard3-ssd1306-driver/time-riscv", "dep:hazard3-time", "dep:hazard3-time-driver"]
+sync-riscv = ["hazard3-ssd1306-driver/sync-riscv", "dep:hazard3-sync"]
 
-# Hazard3 time backend
-time-hazard3 = ["hazard3-ssd1306-driver/time-riscv"]
+# Embassy for ARM
+arm = ["hazard3-ssd1306-driver/arm", "time-arm", "sync-arm"]
+time-arm = ["hazard3-ssd1306-driver/time-arm", "dep:embassy-time"]
+sync-arm = ["hazard3-ssd1306-driver/sync-arm", "dep:embassy-sync"]
 
 [dependencies]
 hazard3-ssd1306-driver = {
     package = "hazard3-ssd1306",
-    version = "0.7",
+    version = "0.8",
     default-features = false
 }
 
 embedded-hal-async = { version = "1.0", default-features = false }
+
+embassy-time = { version = "0.5", optional = true, default-features = false }
+embassy-sync = { version = "0.8", optional = true, default-features = false }
+
+hazard3-time = { version = "0.5", optional = true, default-features = false }
+hazard3-time-driver = { version = "0.3", optional = true, default-features = false }
+hazard3-sync = { version = "0.3", optional = true, default-features = false }
 
 [profile.release]
 opt-level = "z"
